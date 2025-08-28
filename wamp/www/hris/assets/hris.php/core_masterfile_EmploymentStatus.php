@@ -1,0 +1,195 @@
+<?php 
+	
+	session_start();
+	include("conn_master.php");
+	date_default_timezone_set("Asia/Manila");
+	$createdAt 		= date('Y/m/d H:i:s');
+	$master_key 	= $_POST["master_key"];
+	$applicant_id 	= $_SESSION['applicant_id'];
+	$config_area 	= $_SESSION['config_area'];
+	$hris_EmpID 	= $_SESSION['hris_EmpID'];
+	$configCategory = $_SESSION['config_category'];
+	$mes_createdBy 	= $_SESSION['hris_EmpID'];
+	$mes_createdAt 	= date('Y/m/d H:i:s');
+	$mes_modifiedBy = $_SESSION['hris_EmpID'];
+	$mes_modifiedAt	= date('Y/m/d H:i:s');
+
+	if($master_key === 'idEmploymentStatuslist'){
+
+		$idSearchEmploymentStatus 	= $_POST['idSearchEmploymentStatus'];
+
+		$q_department 	= "SELECT * FROM masterfile_employmentstatus WHERE (mes_particular LIKE '%".$idSearchEmploymentStatus."%') 
+						order by mes_id asc";
+		$r_department 	= mysqli_query($conhris,$q_department) or die(mysql_error());
+		$d_department	= mysqli_num_rows($r_department);
+		if($d_department > 0 ){
+			while($d_department = mysqli_fetch_assoc($r_department)) {
+
+				$mes_id 			= $d_department['mes_id'];
+				$mes_serial 		= $d_department['mes_serial'];
+				$mes_particular 	= $d_department['mes_particular'];
+				$mes_status 		= $d_department['mes_status'];
+				$imagesource 		= "../assets/images/hris.icon/hris.company.png";
+
+				$q_rcount = "SELECT COUNT(*) FROM employmentstatus WHERE emps_mesID='$mes_id'"; 
+				$r_rcount = mysqli_query($conhris,$q_rcount) or die(mysql_error());
+				$d_rcount = mysqli_fetch_row($r_rcount);
+
+	            if($mes_status === "inactive"){
+
+	            	$bgcolor 	= "danger";
+
+	            }else if($mes_status === "active"){
+
+	            	$bgcolor 	= "success";
+	            }
+
+				echo '
+				
+					<li class="list-group-item list-group-item-'.$bgcolor.'">
+                        <div class="d-flex align-items-center">
+                            <div class="chat-user-img flex-shrink-0 me-2">
+                                <div class="avatar-xs">
+                                    <img src="'.$imagesource.'" class="rounded-circle header-profile-user" alt="">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <a href="#'.$mes_id.'" 
+                                	id="idEmployee*+*+*'.$mes_id.'*+*+*'.$mes_particular.'" class="p-0">
+                                	<p class="fw-medium text-truncate mb-0">
+                                	'.$mes_particular.'</p>
+                                </a><div class="text-info fs-xs text-truncate"><i class="ri-qr-scan-2-line align-middle text-info"></i> '.strtoupper($mes_serial).'</div>
+                            </div>';
+
+                            if($configCategory === "superadministrator"){
+
+	                        	echo '
+
+	                        		<div data-bs-toggle="tooltip" data-bs-placement="top" title="Edit">
+			                            <a href="#" class="d-block text-body p-1 px-2" 
+			                            id="edit*+*+*'.
+			                            $mes_id.'*+*+*'.
+			                            $mes_particular.'*+*+*'.
+			                            $d_rcount[0].'*+*+*'.
+			                            $mes_status.'">
+			                            	<i class="ri-pencil-line text-info align-bottom me-1"></i>
+			                            </a>
+			                        </div>
+			                        <div data-bs-toggle="tooltip" data-bs-placement="top" title="Remove">
+			                            <a href="#" class="d-block text-body p-1 px-2" 
+			                            id="remove*+*+*'.
+			                            $mes_id.'*+*+*'.
+			                            $mes_particular.'*+*+*'.
+			                            $d_rcount[0].'*+*+*'.
+			                            $mes_status.'">
+			                            	<i class="ri-delete-bin-line text-danger align-bottom me-1"></i>
+			                            </a>
+			                        </div>
+
+	                        	';
+
+	                        }else{
+
+	                        	echo '
+
+		                    		<div data-bs-toggle="tooltip" data-bs-placement="top" title="Edit">
+			                            <a href="#" class="d-block text-body p-1 px-2" 
+			                            id="edit*+*+*'.
+			                            $mes_id.'*+*+*'.
+			                            $mes_particular.'*+*+*'.
+			                            $d_rcount[0].'*+*+*'.
+			                            $mes_status.'">
+			                            	<i class="ri-pencil-line text-info align-bottom me-1"></i>
+			                            </a>
+			                        </div>
+
+		                    	';
+
+	                        }
+
+                        echo'</div>
+                    </li>
+
+				';
+				
+			}
+
+		}else{
+			
+			echo '
+
+				<div class="acitivity-timeline acitivity-main" data-simplebar data-simplebar-auto-hide="true" data-simplebar-track="dark">
+                    <div>
+                        <div class="card rounded-0 border-bottom border-top border-dashed">
+                            <div class="card rounded-0 border-0 shadow-none mb-0">
+                                <div class="card-body">
+                                    <div class="text-center py-5">
+                                        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+                                        <h5 class="mt-2">" Uh oh, No Search Found "</h5>
+                                        <p class="text-muted mb-0">We did not find any '.$idSearchEmploymentStatus.' in the List.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+			';
+
+		}
+
+	}
+
+	if($master_key === 'idNewEmploymentStatusModalConfirmationEvent'){
+
+		$mes_id 				= $_POST["mes_id"];
+		$mes_particular 		= $_POST["mes_particular"];
+		$mes_status 			= $_POST["mes_status"];
+		$mes_particularTemp 	= strtoupper($_POST["mes_particular"]);
+		$mes_serial 			= 'mes'.substr(uniqid(), 5, 8);
+
+		if($mes_id == 0){
+
+			$q_departmentCount = "SELECT COUNT(*) FROM masterfile_employmentstatus WHERE Ucase(mes_particular)='$mes_particularTemp'"; 
+			$r_departmentCount = mysqli_query($conhris,$q_departmentCount) or die(mysql_error());
+			$d_departmentCount = mysqli_fetch_row($r_departmentCount);
+
+			if($d_departmentCount[0] == 0){
+
+				$q_department 	= "INSERT INTO masterfile_employmentstatus VALUES(null,'$mes_serial','$mes_particular','$mes_status',
+								'$mes_createdBy','$mes_createdAt','$mes_modifiedBy','$mes_modifiedAt')";
+				$r_department 	= mysqli_query($conhris,$q_department) or die(mysql_error());
+
+				echo "success";
+
+			}else{
+
+				echo "duplicate";
+
+			}
+
+		}else{
+
+			$q_department  	= "UPDATE masterfile_employmentstatus SET mes_particular='$mes_particular', mes_status='$mes_status', 
+							mes_modifiedBy='$mes_modifiedBy', mes_modifiedAt='$mes_modifiedAt' WHERE mes_id='$mes_id'";
+			$r_department 	= mysqli_query($conhris,$q_department) or die(mysql_error());
+
+			echo "altered";
+
+		}
+	}
+
+
+	if($master_key === 'idNewEmploymentStatusModalConfirmationRemoveEvent'){
+
+		$mes_id 	= $_POST["mes_id"];
+		$q_remove 	= "DELETE FROM masterfile_employmentstatus WHERE mes_id='$mes_id'";
+		$r_remove 	= mysqli_query($conhris,$q_remove) or die(mysql_error());
+		echo "Successfully Deleted!";
+
+	}
+
+
+	include("conn_close.php");
+	
+ ?>

@@ -1,0 +1,721 @@
+2025-04-07 22:58:28 2700 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-07 22:58:28 2700 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-07 22:58:28 2700 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-07 22:58:28 2700 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-07 22:58:28 2700 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-07 22:58:28 2700 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-07 22:58:28 2700 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-07 22:58:28 2700 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-07 22:58:28 2700 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-07 22:58:28 2700 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-07 22:58:28 2700 [Note] InnoDB: Waiting for purge to start
+2025-04-07 22:58:28 2700 [Note] InnoDB: 5.6.17 started; log sequence number 1625977
+2025-04-07 22:58:28 2700 [Warning] No existing UUID has been found, so we assume that this is the first time that this server has been started. Generating a new UUID: c3c8780b-13c0-11f0-88fe-fc15b48eff4c.
+2025-04-07 22:58:28 2700 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-07 22:58:28 2700 [Note] IPv6 is available.
+2025-04-07 22:58:28 2700 [Note]   - '::' resolves to '::';
+2025-04-07 22:58:28 2700 [Note] Server socket created on IP: '::'.
+2025-04-07 22:58:28 2700 [Note] Event Scheduler: Loaded 0 events
+2025-04-07 22:58:28 2700 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-07 23:00:31 2700 [Note] wampmysqld64: Normal shutdown
+
+2025-04-07 23:00:31 2700 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-07 23:00:31 2700 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-07 23:00:31 2700 [Note] Shutting down slave threads
+2025-04-07 23:00:31 2700 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-07 23:00:31 2700 [Note] Binlog end
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'partition'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-07 23:00:31 2700 [Note] Shutting down plugin 'InnoDB'
+2025-04-07 23:00:31 2700 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-07 23:00:31 2700 [Note] InnoDB: Starting shutdown...
+2025-04-07 23:00:32 2700 [Note] InnoDB: Shutdown completed; log sequence number 1625987
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'MyISAM'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'MEMORY'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'CSV'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'sha256_password'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-07 23:00:32 2700 [Note] Shutting down plugin 'binlog'
+2025-04-07 23:00:32 2700 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 08:50:04 2868 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 08:50:04 2868 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 08:50:04 2868 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 08:50:04 2868 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 08:50:04 2868 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 08:50:04 2868 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 08:50:04 2868 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 08:50:04 2868 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 08:50:04 2868 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 08:50:05 2868 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 08:50:05 2868 [Note] InnoDB: Waiting for purge to start
+2025-04-08 08:50:05 2868 [Note] InnoDB: 5.6.17 started; log sequence number 1625987
+2025-04-08 08:50:05 2868 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 08:50:05 2868 [Note] IPv6 is available.
+2025-04-08 08:50:05 2868 [Note]   - '::' resolves to '::';
+2025-04-08 08:50:05 2868 [Note] Server socket created on IP: '::'.
+2025-04-08 08:50:06 2868 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 08:50:06 2868 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 08:53:39 2868 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 08:53:39 2868 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 08:53:39 2868 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 08:53:39 2868 [Note] Shutting down slave threads
+2025-04-08 08:53:39 2868 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 08:53:39 2868 [Note] Binlog end
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'partition'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 08:53:39 2868 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 08:53:39 2868 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 08:53:39 2868 [Note] InnoDB: Starting shutdown...
+2025-04-08 08:53:41 2868 [Note] InnoDB: Shutdown completed; log sequence number 1625997
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'CSV'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 08:53:41 2868 [Note] Shutting down plugin 'binlog'
+2025-04-08 08:53:41 2868 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 08:53:42 3380 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 08:53:42 3380 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 08:53:42 3380 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 08:53:42 3380 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 08:53:42 3380 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 08:53:42 3380 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 08:53:42 3380 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 08:53:42 3380 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 08:53:42 3380 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 08:53:42 3380 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 08:53:43 3380 [Note] InnoDB: Waiting for purge to start
+2025-04-08 08:53:43 3380 [Note] InnoDB: 5.6.17 started; log sequence number 1625997
+2025-04-08 08:53:43 3380 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 08:53:43 3380 [Note] IPv6 is available.
+2025-04-08 08:53:43 3380 [Note]   - '::' resolves to '::';
+2025-04-08 08:53:43 3380 [Note] Server socket created on IP: '::'.
+2025-04-08 08:53:43 3380 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 08:53:43 3380 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 08:56:28 3380 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 08:56:28 3380 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 08:56:28 3380 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 08:56:28 3380 [Note] Shutting down slave threads
+2025-04-08 08:56:28 3380 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 08:56:28 3380 [Note] Binlog end
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'partition'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 08:56:28 3380 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 08:56:28 3380 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 08:56:28 3380 [Note] InnoDB: Starting shutdown...
+2025-04-08 08:56:29 3380 [Note] InnoDB: Shutdown completed; log sequence number 1626007
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'CSV'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 08:56:29 3380 [Note] Shutting down plugin 'binlog'
+2025-04-08 08:56:29 3380 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 08:56:31 2200 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 08:56:31 2200 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 08:56:31 2200 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 08:56:31 2200 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 08:56:31 2200 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 08:56:31 2200 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 08:56:31 2200 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 08:56:31 2200 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 08:56:31 2200 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 08:56:31 2200 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 08:56:31 2200 [Note] InnoDB: Waiting for purge to start
+2025-04-08 08:56:31 2200 [Note] InnoDB: 5.6.17 started; log sequence number 1626007
+2025-04-08 08:56:31 2200 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 08:56:31 2200 [Note] IPv6 is available.
+2025-04-08 08:56:31 2200 [Note]   - '::' resolves to '::';
+2025-04-08 08:56:31 2200 [Note] Server socket created on IP: '::'.
+2025-04-08 08:56:31 2200 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 08:56:31 2200 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 09:00:32 2200 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 09:00:32 2200 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 09:00:32 2200 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 09:00:32 2200 [Note] Shutting down slave threads
+2025-04-08 09:00:32 2200 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 09:00:32 2200 [Note] Binlog end
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'partition'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 09:00:32 2200 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 09:00:32 2200 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 09:00:32 2200 [Note] InnoDB: Starting shutdown...
+2025-04-08 09:00:33 2200 [Note] InnoDB: Shutdown completed; log sequence number 1626017
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'CSV'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 09:00:33 2200 [Note] Shutting down plugin 'binlog'
+2025-04-08 09:00:33 2200 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 09:00:34 3668 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 09:00:34 3668 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 09:00:34 3668 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 09:00:34 3668 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 09:00:34 3668 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 09:00:34 3668 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 09:00:34 3668 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 09:00:34 3668 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 09:00:34 3668 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 09:00:35 3668 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 09:00:35 3668 [Note] InnoDB: Waiting for purge to start
+2025-04-08 09:00:35 3668 [Note] InnoDB: 5.6.17 started; log sequence number 1626017
+2025-04-08 09:00:35 3668 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 09:00:35 3668 [Note] IPv6 is available.
+2025-04-08 09:00:35 3668 [Note]   - '::' resolves to '::';
+2025-04-08 09:00:35 3668 [Note] Server socket created on IP: '::'.
+2025-04-08 09:00:35 3668 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 09:00:35 3668 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:05:52 3668 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:05:52 3668 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:05:52 3668 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:05:52 3668 [Note] Shutting down slave threads
+2025-04-08 13:05:52 3668 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:05:52 3668 [Note] Binlog end
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'partition'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:05:52 3668 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:05:52 3668 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:05:52 3668 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:05:53 3668 [Note] InnoDB: Shutdown completed; log sequence number 373012580
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:05:53 3668 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:05:53 3668 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 13:05:57 404 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 13:05:57 404 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 13:05:57 404 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 13:05:57 404 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 13:05:57 404 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 13:05:57 404 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 13:05:57 404 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 13:05:57 404 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 13:05:57 404 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 13:05:57 404 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 13:05:57 404 [Note] InnoDB: Waiting for purge to start
+2025-04-08 13:05:57 404 [Note] InnoDB: 5.6.17 started; log sequence number 373012580
+2025-04-08 13:05:57 404 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 13:05:57 404 [Note] IPv6 is available.
+2025-04-08 13:05:57 404 [Note]   - '::' resolves to '::';
+2025-04-08 13:05:57 404 [Note] Server socket created on IP: '::'.
+2025-04-08 13:05:57 404 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 13:05:57 404 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:07:14 404 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:07:14 404 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:07:14 404 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:07:14 404 [Note] Shutting down slave threads
+2025-04-08 13:07:14 404 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:07:14 404 [Note] Binlog end
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'partition'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:07:14 404 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:07:14 404 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:07:14 404 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:07:15 404 [Note] InnoDB: Shutdown completed; log sequence number 373012590
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:07:15 404 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:07:15 404 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 13:07:20 5768 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 13:07:20 5768 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 13:07:20 5768 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 13:07:20 5768 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 13:07:20 5768 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 13:07:20 5768 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 13:07:20 5768 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 13:07:20 5768 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 13:07:20 5768 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 13:07:20 5768 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 13:07:20 5768 [Note] InnoDB: Waiting for purge to start
+2025-04-08 13:07:20 5768 [Note] InnoDB: 5.6.17 started; log sequence number 373012590
+2025-04-08 13:07:21 5768 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 13:07:21 5768 [Note] IPv6 is available.
+2025-04-08 13:07:21 5768 [Note]   - '::' resolves to '::';
+2025-04-08 13:07:21 5768 [Note] Server socket created on IP: '::'.
+2025-04-08 13:07:21 5768 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 13:07:21 5768 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:16:21 5768 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:16:21 5768 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:16:21 5768 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:16:21 5768 [Note] Shutting down slave threads
+2025-04-08 13:16:21 5768 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:16:21 5768 [Note] Binlog end
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'partition'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:16:21 5768 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:16:21 5768 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:16:21 5768 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:16:22 5768 [Note] InnoDB: Shutdown completed; log sequence number 373012600
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:16:22 5768 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:16:22 5768 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 13:20:13 1584 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 13:20:13 1584 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 13:20:13 1584 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 13:20:13 1584 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 13:20:13 1584 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 13:20:13 1584 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 13:20:14 1584 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 13:20:14 1584 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 13:20:14 1584 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 13:20:18 1584 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 13:20:19 1584 [Note] InnoDB: Waiting for purge to start
+2025-04-08 13:20:19 1584 [Note] InnoDB: 5.6.17 started; log sequence number 373012600
+2025-04-08 13:20:19 1584 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 13:20:19 1584 [Note] IPv6 is available.
+2025-04-08 13:20:19 1584 [Note]   - '::' resolves to '::';
+2025-04-08 13:20:19 1584 [Note] Server socket created on IP: '::'.
+2025-04-08 13:20:21 1584 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 13:20:21 1584 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:20:36 1584 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:20:36 1584 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:20:36 1584 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:20:36 1584 [Note] Shutting down slave threads
+2025-04-08 13:20:36 1584 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:20:36 1584 [Note] Binlog end
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'partition'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:20:36 1584 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:20:36 1584 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:20:36 1584 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:20:37 1584 [Note] InnoDB: Shutdown completed; log sequence number 373012610
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:20:37 1584 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:20:37 1584 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 13:24:33 1612 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 13:24:33 1612 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 13:24:33 1612 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 13:24:33 1612 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 13:24:33 1612 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 13:24:33 1612 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 13:24:34 1612 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 13:24:34 1612 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 13:24:34 1612 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 13:24:38 1612 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 13:24:39 1612 [Note] InnoDB: Waiting for purge to start
+2025-04-08 13:24:39 1612 [Note] InnoDB: 5.6.17 started; log sequence number 373012610
+2025-04-08 13:24:39 1612 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 13:24:39 1612 [Note] IPv6 is available.
+2025-04-08 13:24:39 1612 [Note]   - '::' resolves to '::';
+2025-04-08 13:24:39 1612 [Note] Server socket created on IP: '::'.
+2025-04-08 13:24:41 1612 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 13:24:41 1612 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:40:13 1612 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:40:13 1612 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:40:13 1612 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:40:13 1612 [Note] Shutting down slave threads
+2025-04-08 13:40:13 1612 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:40:14 1612 [Note] Binlog end
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'partition'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:40:14 1612 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:40:14 1612 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:40:14 1612 [Note] InnoDB: Shutdown completed; log sequence number 373012650
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:40:14 1612 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:40:14 1612 [Note] wampmysqld64: Shutdown complete
+
+2025-04-08 13:44:04 1576 [Note] Plugin 'FEDERATED' is disabled.
+2025-04-08 13:44:05 1576 [Note] InnoDB: Using atomics to ref count buffer pool pages
+2025-04-08 13:44:05 1576 [Note] InnoDB: The InnoDB memory heap is disabled
+2025-04-08 13:44:05 1576 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2025-04-08 13:44:05 1576 [Note] InnoDB: Compressed tables use zlib 1.2.3
+2025-04-08 13:44:05 1576 [Note] InnoDB: Not using CPU crc32 instructions
+2025-04-08 13:44:05 1576 [Note] InnoDB: Initializing buffer pool, size = 128.0M
+2025-04-08 13:44:06 1576 [Note] InnoDB: Completed initialization of buffer pool
+2025-04-08 13:44:06 1576 [Note] InnoDB: Highest supported file format is Barracuda.
+2025-04-08 13:44:10 1576 [Note] InnoDB: 128 rollback segment(s) are active.
+2025-04-08 13:44:10 1576 [Note] InnoDB: Waiting for purge to start
+2025-04-08 13:44:10 1576 [Note] InnoDB: 5.6.17 started; log sequence number 373012650
+2025-04-08 13:44:10 1576 [Note] Server hostname (bind-address): '*'; port: 3306
+2025-04-08 13:44:10 1576 [Note] IPv6 is available.
+2025-04-08 13:44:10 1576 [Note]   - '::' resolves to '::';
+2025-04-08 13:44:10 1576 [Note] Server socket created on IP: '::'.
+2025-04-08 13:44:12 1576 [Note] Event Scheduler: Loaded 0 events
+2025-04-08 13:44:12 1576 [Note] wampmysqld64: ready for connections.
+Version: '5.6.17'  socket: ''  port: 3306  MySQL Community Server (GPL)
+2025-04-08 13:48:26 1576 [Note] wampmysqld64: Normal shutdown
+
+2025-04-08 13:48:26 1576 [Note] Giving 0 client threads a chance to die gracefully
+2025-04-08 13:48:26 1576 [Note] Event Scheduler: Purging the queue. 0 events
+2025-04-08 13:48:27 1576 [Note] Shutting down slave threads
+2025-04-08 13:48:27 1576 [Note] Forcefully disconnecting 0 remaining clients
+2025-04-08 13:48:27 1576 [Note] Binlog end
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'partition'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'PERFORMANCE_SCHEMA'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_DATAFILES'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_TABLESPACES'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN_COLS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_FOREIGN'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_FIELDS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_COLUMNS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_INDEXES'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_TABLESTATS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_SYS_TABLES'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_INDEX_TABLE'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_INDEX_CACHE'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_CONFIG'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_BEING_DELETED'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_DELETED'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_FT_DEFAULT_STOPWORD'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_METRICS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_BUFFER_POOL_STATS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE_LRU'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_BUFFER_PAGE'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX_RESET'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMP_PER_INDEX'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMPMEM_RESET'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMPMEM'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMP_RESET'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_CMP'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_LOCK_WAITS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_LOCKS'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'INNODB_TRX'
+2025-04-08 13:48:27 1576 [Note] Shutting down plugin 'InnoDB'
+2025-04-08 13:48:27 1576 [Note] InnoDB: FTS optimize thread exiting.
+2025-04-08 13:48:27 1576 [Note] InnoDB: Starting shutdown...
+2025-04-08 13:48:28 1576 [Note] InnoDB: Shutdown completed; log sequence number 373012700
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'BLACKHOLE'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'ARCHIVE'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'MRG_MYISAM'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'MyISAM'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'MEMORY'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'CSV'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'sha256_password'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'mysql_old_password'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'mysql_native_password'
+2025-04-08 13:48:28 1576 [Note] Shutting down plugin 'binlog'
+2025-04-08 13:48:28 1576 [Note] wampmysqld64: Shutdown complete
+

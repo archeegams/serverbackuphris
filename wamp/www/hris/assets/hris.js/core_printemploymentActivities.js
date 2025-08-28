@@ -1,0 +1,153 @@
+$(document).ready(function(){
+
+	// $(document).bind("contextmenu",function(e){
+    //     return false;
+   	// });
+
+   	var ErrorTimer = setInterval(timerIncrement, 1000);
+	function timerIncrement(){
+     	ErrorTimer++;
+     	console.log(ErrorTimer);
+     	if(ErrorTimer == 2){
+	    	$('#idErrorModal').modal('hide');
+	    	$('#dataloading').modal('hide');
+	    	// $('#idConfirmationRemove').modal('hide');
+
+	    }
+   	}
+
+   	// $('#dataloading').modal('show');
+   	printableHeader();
+   	getEmployeeInformation();
+   	listofmasterfiletimekeepingactivity();
+
+   	function printableHeader(){
+
+		$.ajax({
+	        type: 	'POST',
+	        url: 	'../assets/hris.php/core_printableHeader.php',
+	        data:{ 	master_key:"printableHeader" },
+	        success: function(data) {
+	        	// alert(data);
+	        	// console.log(data);
+	        	$('#printableHeader').html('<img src="'+data+'" class="card-logo" alt="logo light" width="100%">');
+	        }
+	    });
+
+	}
+
+   	function getEmployeeInformation(){
+
+		$('#dataloading').modal('show');
+	    $.ajax({
+			type: 	'POST',
+			url: 	'../assets/hris.php/core_printemploymentActivities.php',
+			data: 	{ master_key: "getEmployeeInformation", },
+			success: function(data){
+				// alert(data);
+				// console.log(data);
+				// var idEmployeeInfo 	= $(this).attr('id');
+			    var idEmployee 		= data.split("*+*+*");
+			    var idKey 			= idEmployee[0];
+			    var idEmpID 		= idEmployee[1];
+			    var idEmpName 		= idEmployee[2];
+			    var idEmpWorkStatus = idEmployee[3];
+			    var imagesource 	= idEmployee[4];
+			    var idEmpPosition	= idEmployee[5];
+			    var idEmpStatus		= idEmployee[6];
+			    var idEmpCompanyID	= idEmployee[7];
+			    var EmpAppID		= idEmployee[8];
+			    var mes_particular	= idEmployee[9];
+			    var comp_name		= idEmployee[10];
+			    var branch_name		= idEmployee[11];
+			    var getempRate		= idEmployee[12];
+			    var me_gender		= idEmployee[13];
+			    var getCivilStatus	= idEmployee[14];
+			    var getEmpStatusColor	= idEmployee[15];
+
+			    $('#idEmpID').html(idEmpID);
+			    $('#EmpAppID').html(EmpAppID);
+			    $('#idEmpName').html(idEmpName +'<i class="bi bi-patch-check-fill '+
+			    				'align-baseline text-'+getEmpStatusColor+' ms-1"></i>');
+
+			    $('#idEmpPosition').html(idEmpPosition+' • '+idEmpWorkStatus+' • '+idEmpStatus);
+			    $('#idEmpCompanyID').html(idEmpCompanyID);
+			    $('#idImagesource').html('<img src="'+imagesource+'" alt="" class="avatar-lg rounded-circle p-1 img-thumbnail">');
+			    $('#idSearchEmployee').val(idEmpName);
+			    $('#idEmploymentStatusParticular').html(mes_particular);
+			    $('#EmpID').html(idEmpID);
+			    $('#me_gender').html(me_gender);
+			    $('#getCivilStatus').html(getCivilStatus);
+			    $('#idCompanyBranchRate').html(comp_name+', '+branch_name);
+			    var x = document.getElementById("idSearchEmployeeDiv");
+			    x.style.display = "none";
+			}
+
+		});
+
+	}
+
+	function listofmasterfiletimekeepingactivity() {
+
+		$.ajax({
+			type: 	'POST',
+			url: 	'../assets/hris.php/core_printemploymentActivities.php',
+			data: 	{ master_key: "listofmasterfiletimekeepingactivity" },
+			success: function(data){
+				// alert(data);
+				// console.log(data);
+				var data = data.split("*+*+*");
+				$('#total_activities').html(data[0]);
+				$('#current_activities').html(data[1]);
+				$('#remaining_activities').html(data[2]);
+				$('#current_birthday').html(data[3]);
+				$('#current_anniversary').html(data[4]);
+				$('#listofmasterfiletimekeepingactivity tbody').empty();
+				$('#listofmasterfiletimekeepingactivity tbody').append(data[5]);
+				$('[data-bs-toggle="tooltip"]').tooltip("hide");
+				ErrorTimer = 0;
+			}
+
+		});
+
+   	}
+
+
+
+   	// printsalaryIncreaseMonitoringDetails();
+   	// branchEmployeelist();
+
+	// function printsalaryIncreaseMonitoringDetails(){
+
+	// 	$.ajax({
+	//         type: 	'POST',
+	//         url: 	'../assets/hris.php/core_printemploymentActivities.php',
+	//         data:{ 	master_key:"printsalaryIncreaseMonitoringDetails" },
+	//         success: function(data) {
+	//         	// alert(data);
+	//         	// console.log(data);
+	//         	$('#printsalaryIncreaseMonitoringDetails').empty();
+	//         	$('#printsalaryIncreaseMonitoringDetails').append(data);
+	//         }
+	//     });
+
+	// }
+
+	// function branchEmployeelist(){
+
+	// 	$.ajax({
+	//         type: 	'POST',
+	//         url: 	'../assets/hris.php/core_printemploymentActivities.php',
+	//         data:{ 	master_key:"branchEmployeelist" },
+	//         success: function(data) {
+	//         	// alert(data);
+	//         	// console.log(data);
+	//         	$('#branchEmployeelist tbody').empty();
+	//         	$('#branchEmployeelist tbody').append(data);
+	//         	// $('#dataloading').modal('hide');
+	//         }
+	//     });
+
+	// }
+
+});

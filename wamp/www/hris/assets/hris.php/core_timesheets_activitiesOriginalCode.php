@@ -1,0 +1,831 @@
+<?php 
+	
+	session_start();
+	include("conn_master.php");
+	date_default_timezone_set("Asia/Manila");
+	$datenow 		= date('Y/m/d H:i:s');
+	$date_now 		= date('Y/m/d');
+	$timekeepindate = date('Y/m/d', strtotime($date_now. '-3 days'));
+	// echo $timekeepindate;
+	$master_key 	= $_POST["master_key"];
+	$applicant_id 	= $_SESSION['applicant_id'];
+	$config_area 	= $_SESSION['config_area'];
+	$hris_EmpID 	= $_SESSION['hris_EmpID'];
+	$hris_yearhired = $_SESSION['hris_yearhired'];
+	$hris_empstatus = $_SESSION['hris_empstatus'];
+	$hris_category 	= $_SESSION['config_category'];
+	$hris_image 	= $_SESSION['hris_image'];
+	$ta_serial 		= 'ta'.substr(uniqid(), 0, 11);
+	$hris_fullname 	= ucwords(strtolower($_SESSION['hris_fullname']));
+
+	if($master_key === 'get_authEmpID'){
+
+		// echo $hris_EmpID;
+		$YearSelect = $_POST["YearSelect"];
+		$q_employee = "SELECT * FROM masterfile_employee WHERE EmpID='$hris_EmpID'";
+		$r_employee = mysqli_query($conhris,$q_employee) or die(mysql_error());
+		$q_employee = mysqli_num_rows($r_employee);
+		if($q_employee > 0 ){
+			while($q_employee = mysqli_fetch_assoc($r_employee)) {
+
+				$empWStatusID 	= $q_employee['me_empwsID'];
+				$empStatusID 	= $q_employee['me_empsID'];
+
+				$q_empstatus 	= "SELECT * from employmentstatus as emps, 
+								masterfile_employmentstatus as mes WHERE emps.emps_mesID=mes.mes_id 
+								and emps.emps_id='$empStatusID'";
+				$r_empstatus 	= mysqli_query($conhris,$q_empstatus) or die(mysql_error());
+				$d_empstatus 	= mysqli_num_rows($r_empstatus);
+				if($d_empstatus > 0 ){
+					while($d_empstatus = mysqli_fetch_assoc($r_empstatus)) {
+						$gettempid = $d_empstatus['mes_particular'];
+						$empstatus_description 	= ucwords(strtolower($d_empstatus['mes_particular']));
+						$empstatus_date 		= date("Y-m-d", strtotime($d_empstatus['emps_periodDate']));
+						$empstatus_year 		= date("Y", strtotime($d_empstatus['emps_periodDate']));
+					}
+				}else{
+
+					$empstatus_description 	= "Unknown";
+					$empstatus_date 		= "Unknown";
+					$empstatus_year 		= "Unknown";
+
+				}
+
+				$getdatehired 	= $empstatus_date;
+				$getyearhired 	= $empstatus_year;
+				$gettodayyear 	= date('Y');
+
+				$q_WorkStatus 	= "SELECT * FROM employmentworkstatus as empws, 
+								masterfile_employmenttype as met WHERE 
+								empws.empws_metID=met.met_id and empws.empws_id='$empWStatusID'";
+				$r_WorkStatus = mysqli_query($conhris,$q_WorkStatus) or die(mysql_error());
+				$d_WorkStatus = mysqli_num_rows($r_WorkStatus);
+				if($d_WorkStatus > 0 ){
+					while($d_WorkStatus = mysqli_fetch_assoc($r_WorkStatus)) {
+						$getwrkstatus = $d_WorkStatus['met_particular'];
+			    	}
+				}else{
+					$getwrkstatus = "Unknown";
+				}
+
+				// if($empstatus_description === 'Active'){
+
+				// 	$YearSelect = date('Y');
+
+				// }else{
+
+				// 	$YearSelect = $empstatus_year;
+				// }
+
+				if($gettodayyear === $YearSelect){
+
+					$getend 	= date_create(date('Y-m-d'));
+
+				}else{
+
+					$getendtemp	= date("Y-m-d",strtotime($YearSelect.'-12-31'));
+					$getend 	= date_create($getendtemp);
+
+				}
+
+				$getactive 	= date_create($getdatehired);
+				$diff 		= date_diff($getend,$getactive);
+				$totalsilvldays  = $diff->format("%a");
+
+				if($getwrkstatus === 'Unknown' 
+						|| $getwrkstatus != 'Regular' 
+							|| $getyearhired === $YearSelect){
+
+					$totalsilvl = 0;
+
+				}else{
+
+					$gettotalsilvlyear_divide = $totalsilvldays / 365;
+
+					if(is_int($gettotalsilvlyear_divide)){
+
+						$gettotalsilvlyear = $gettotalsilvlyear_divide;
+
+					}else{
+
+						$gettotalsilvlyear_temp = explode(".",$gettotalsilvlyear_divide);
+						$gettotalsilvlyear = $gettotalsilvlyear_temp[0];
+
+					}
+
+					if($YearSelect >= 2020){
+						
+				        if($gettotalsilvlyear >= 1 && $gettotalsilvlyear <= 5){
+							$totalsilvl = 5;
+						}else if($gettotalsilvlyear >= 6 && $gettotalsilvlyear <= 8){
+							$totalsilvl = 8;
+						}else if($gettotalsilvlyear >= 9 && $gettotalsilvlyear <= 11){
+							$totalsilvl = 11;
+						}else if($gettotalsilvlyear >= 12 && $gettotalsilvlyear <= 14){
+							$totalsilvl = 14;
+						}else if($gettotalsilvlyear >= 15 && $gettotalsilvlyear <= 20){
+							$totalsilvl = 17;
+						}else if($gettotalsilvlyear >= 21){
+							$totalsilvl = 20;
+						}else if($gettotalsilvlyear == 0){
+							$totalsilvl = 0;
+						}
+
+					}else{
+
+						$hiredplusone = date('Y-m-d', strtotime('+1 year', strtotime($getdatehired)));
+
+						if($date_now >= $hiredplusone){
+
+							if($getyearhired >= 1991 && $getyearhired <= 2001){
+								$totalsilvl = 16;
+							}else if($getyearhired >= 2002 && $getyearhired <= 2006){
+								$totalsilvl = 12;
+							}else if($getyearhired >= 2007 && $getyearhired <= 2010){
+								$totalsilvl = 10;
+							}else if($getyearhired >= 2011 && $getyearhired <= 2014){
+								$totalsilvl = 8;
+							}else if($getyearhired >= 2015){
+								$totalsilvl = 5;
+							}
+
+			          	}else{
+
+			          		$totalsilvl = 0;
+
+			          	}
+			          	
+			        }
+
+				}
+
+				$q_activities 	= "SELECT SUM(ta_periodDays) FROM timekeepingactivities 
+								WHERE ta_mtkaCode IN('vacation','sick') and 
+								ta_remark='approvedwithpay' and ta_empID='$hris_EmpID' and 
+								YEAR(ta_periodStart)='$YearSelect'";
+				$r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+				$d_activities 	= mysqli_fetch_row($r_activities);
+				if(empty($d_activities[0])){
+					$current_acitivies = 0;
+				}else{
+					$current_acitivies = $d_activities[0];
+				}
+
+				$remaining_activities = $totalsilvl - $current_acitivies;
+
+				// echo $getwrkstatus.' '.$YearSelect.' '.$totalsilvldays.' '.$totalsilvl.' '.$current_acitivies.' '.$remaining_activities;
+				echo number_format($totalsilvl,1).'*+*+*'.number_format($current_acitivies,1).'*+*+*'.number_format($remaining_activities,1).'*+*+*';
+
+				$q_birthday = "SELECT SUM(ta_periodDays) FROM timekeepingactivities WHERE 
+							ta_mtkaCode='birthday' and ta_remark='approvedwithpay' 
+							and ta_empID='$hris_EmpID' and YEAR(ta_periodStart)='$YearSelect'";
+				$r_birthday = mysqli_query($conhris,$q_birthday) or die(mysql_error());
+				$d_birthday = mysqli_fetch_row($r_birthday);
+				if(empty($d_birthday[0])){
+					$current_birthday = 0;
+				}else{
+					$current_birthday = $d_birthday[0];
+				}
+				echo number_format($current_birthday,1).'*+*+*';
+
+				$q_anniversary = "SELECT SUM(ta_periodDays) FROM timekeepingactivities WHERE 
+							ta_mtkaCode='anniversary' and ta_remark='approvedwithpay' 
+							and ta_empID='$hris_EmpID' and YEAR(ta_periodStart)='$YearSelect'";
+				$r_anniversary = mysqli_query($conhris,$q_anniversary) or die(mysql_error());
+				$d_anniversary = mysqli_fetch_row($r_anniversary);
+				if(empty($d_anniversary[0])){
+					$current_anniversary = 0;
+				}else{
+					$current_anniversary = $d_anniversary[0];
+				}
+				echo number_format($current_anniversary,1).'*+*+*';
+
+	    	}
+		}
+
+		// $q_activities 	= "SELECT * FROM timekeepingactivities as ta, masterfile_timekeepingactivities as mtka 
+		// 				WHERE ta.ta_empID='$hris_EmpID' and ta.ta_mtkaID=mtka.mtka_id and 
+		// 				YEAR(ta.ta_periodStart)='$YearSelect' order by ta.ta_periodStart desc";
+		// $r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+		// $d_activities 	= mysqli_num_rows($r_activities);
+		// if($d_activities > 0 ){
+		// 	while($d_activities = mysqli_fetch_assoc($r_activities)) {
+
+		// 		$ta_remark 		= $d_activities['ta_remark'];
+		// 		$hr_remark 		= $d_activities['hr_remark'];
+		// 		$hr_postingBy 	= $d_activities['hr_postingBy'];
+		// 		$hr_postingAt 	= $d_activities['hr_postingAt'];
+
+		// 		if($ta_remark === "approvedwithpay"){
+		// 			$subtle = "success";
+		// 		}else{
+		// 			$subtle = "danger";
+		// 		}
+
+		// 		if($d_activities['ta_periodDays'] == 0.5){
+		// 			$numofdays = "Half Day";
+		// 		}else{
+		// 			$numofdays = $d_activities['ta_periodDays'].' Days';
+		// 		}
+
+        //         if($d_activities['ta_periodStart'] === $d_activities['ta_periodEnd']){
+
+        //         	$idPeriodDate 	= strtoupper(date("YMd", strtotime($d_activities['ta_periodStart'])))
+        //         					.' ('.$numofdays.')';
+
+        //         }else{
+
+        //         	$idPeriodDate 	= strtoupper(date("YMd", strtotime($d_activities['ta_periodStart']))).' • '.
+        //         					strtoupper(date("YMd", strtotime($d_activities['ta_periodEnd'])))
+        //         					.' ('.$numofdays.')';
+        //         }
+
+		// 		echo '	
+		// 			<li class="review-list py-2" id="review-4">
+        //                 <div class="border border-dashed rounded p-3">
+                            
+        //                     <div class="d-flex mb-2">
+        //                         <div class="flex-shrink-0">
+        //                             <img src="'.$hris_image.'" alt="" class="avatar-xs rounded-circle" >
+        //                         </div>
+        //                         <div class="flex-grow-1 ms-3">
+        //                             <h6>'.$hris_fullname.' <small class="text-muted">'.strtoupper(date("Y-m-d h:i A", strtotime($d_activities['ta_createdAt']))).'</small>
+        //                             </h6>
+        //                             <p class="text-muted"><a href="javascript:void(0);" class="text-decoration-underline">'.strtoupper($d_activities['mtka_particular']).'</a> • '.$idPeriodDate.'  •  '.strtolower(htmlspecialchars_decode($d_activities['ta_particular'], ENT_QUOTES)).'.
+        //                             </p>';
+
+	    //                             if($hr_postingBy == 0){
+	    //                             	echo '
+		// 	                                <div class="badge rounded-pill bg-'.$subtle.'-subtle text-'.$subtle.' mb-0">
+		// 	                                    <i class="mdi mdi-reply"></i> <span class="rate-num">'.strtoupper($d_activities['ta_remark']).'</span>
+		// 	                                </div>
+		//                                     <a href="javascript: void(0);" class="badge bg-success"><i class="mdi mdi-pencil-outline"></i> EDIT</a>
+		//                                     <a href="javascript: void(0);" class="badge bg-danger"><i class="mdi mdi-delete-outline"></i> CANCEL</a>
+	    //                             	';
+
+	    //                             }else if($hr_postingBy != 0){
+
+	    //                             	echo '
+		// 	                                <div class="badge rounded-pill bg-'.$subtle.'-subtle text-'.$subtle.' mb-0">
+		// 	                                    <i class="mdi mdi-reply"></i> <span class="rate-num">'.strtoupper($d_activities['ta_remark']).'</span>
+		// 	                                </div>
+	    //                             	';
+
+		// 						        $q_emPosted = "SELECT * FROM masterfile_employee WHERE 
+		// 						        			EmpID='$hr_postingBy'";
+		// 								$r_emPosted = mysqli_query($conhris,$q_emPosted) or 
+		// 											die(mysql_error());
+		// 								$d_emPosted 	= mysqli_num_rows($r_emPosted);
+		// 								if($d_emPosted > 0 ){
+		// 									while($d_emPosted = mysqli_fetch_assoc($r_emPosted)) {
+
+		// 										$postedID 	= $d_emPosted['EmpID'];
+		// 										$postedName = $d_emPosted['FName'].' '.
+		// 														$d_emPosted['MName'].' '.
+		// 															$d_emPosted['LName'];
+
+		// 										if($d_emPosted['CallSign'] === '*'){
+		// 											$CallSign 	= '';
+		// 										}else{
+		// 											$CallSign 	= ' ('.strtoupper($d_emPosted['CallSign']).')';
+		// 										}
+
+		// 										$src = "http://127.0.0.1/motormate_hrms/".$d_emPosted['me_imageLink'];
+		// 										if (@getimagesize($src)) {
+		// 											$postedImagesource = "../../motormate_hrms/".$d_emPosted['me_imageLink'];
+		// 										}else{
+		// 											$postedImagesource = "../../motormate_hrms/dist/img/temp.png";
+		// 										}
+
+		// 									}
+		// 								}
+
+
+        //                                 echo '<div class="d-flex mt-4">
+	    //                                         <div class="flex-shrink-0">
+	    //                                             <img src="'.$postedImagesource.'" alt="" class="avatar-xs rounded-circle" >
+	    //                                         </div>
+	    //                                         <div class="flex-grow-1 ms-3">
+	    //                                             <h6>'.$postedName.' <small class="text-muted">'.strtoupper(date("Y-m-d h:i A", strtotime($hr_postingAt))).'</small></h6>
+	    //                                             <a href="javascript: void(0);" class="badge bg-success"><i class="mdi mdi-reply"></i> '.strtoupper($d_activities['hr_remark']).'</a>
+	    //                                         </div>
+	    //                                     </div>';
+	    //                             }
+
+        //                         echo '</div>
+        //                     </div>
+
+        //                 </div>
+        //             </li>
+
+		// 		';
+	    // 	}
+		// }
+
+		// echo '*+*+*';
+
+		$activityCount 	= 0;
+		$q_activities 	= "SELECT * FROM timekeepingactivities as ta, masterfile_timekeepingactivities as mtka 
+						WHERE ta.ta_empID='$hris_EmpID' and ta.ta_mtkaID=mtka.mtka_id and 
+						YEAR(ta.ta_periodStart)='$YearSelect' order by ta.ta_periodStart desc";
+		$r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+		$d_activities 	= mysqli_num_rows($r_activities);
+		if($d_activities > 0 ){
+			while($d_activities = mysqli_fetch_assoc($r_activities)) {
+
+				$ta_empID 	= $d_activities['ta_empID'];
+				$ta_id 		= $d_activities['ta_id'];
+				$ta_mtkrID 	= $d_activities['ta_mtkrID'];
+				$ta_remark 	= $d_activities['ta_remark'];
+				$ta_mtkrID 	= $d_activities['ta_mtkrID'];
+				$hr_remark 	= $d_activities['hr_remark'];
+				$ta_serial 	= $d_activities['ta_serial'];
+				$position 	= "unknown";
+				$ta_approvedBy 	= $d_activities['ta_approvedBy'];
+				$hr_postingBy 	= $d_activities['hr_postingBy'];
+				$hr_particular 	= $d_activities['hr_particular'];
+				$hr_postingAt 	= strtoupper(date("Y-M-d h:iA", strtotime($d_activities['hr_postingAt'])));
+
+				$ta_approvedRemark 		= $d_activities['ta_approvedRemark'];
+				$ta_approvedParticular 	= $d_activities['ta_approvedParticular'];
+				$ta_approvedAt 	= strtoupper(date("Y-M-d h:iA", strtotime($d_activities['ta_approvedAt'])));
+
+
+				$q_actremark 	= "SELECT * FROM masterfile_timekeepingremarks WHERE mtkr_id='$ta_mtkrID'";
+				$r_actremark 	= mysqli_query($conhris,$q_actremark) or die(mysql_error());
+				$d_actremark 	= mysqli_num_rows($r_actremark);
+				if($d_actremark > 0 ){
+					while($d_actremark = mysqli_fetch_assoc($r_actremark)) {
+						$mtkr_particular = $d_actremark['mtkr_particular'];
+					}
+				}else{
+					$mtkr_particular = "System Generated";
+				}
+
+				$q_empEmpID = "SELECT * FROM masterfile_employee WHERE EmpID='$ta_empID'";
+				$r_empEmpID = mysqli_query($conhris,$q_empEmpID) or die(mysql_error());
+				$d_empEmpID = mysqli_num_rows($r_empEmpID);
+				if($d_empEmpID > 0 ){
+					while($d_empEmpID = mysqli_fetch_assoc($r_empEmpID)) {
+
+						$getName 	= $d_empEmpID['FName'].' '.$d_empEmpID['LName'];
+						if($d_empEmpID['CallSign'] === '*'){
+							$CallSign 	= '';
+						}else{
+							$CallSign 	= ' ('.strtoupper($d_empEmpID['CallSign']).')';
+						}
+
+						$src = "http://127.0.0.1/motormate_hrms/".$d_empEmpID['me_imageLink'];
+						if (@getimagesize($src)) {
+							$imagesourceEmpID = "../../motormate_hrms/".$d_empEmpID['me_imageLink'];
+						}else{
+							$imagesourceEmpID = "../../motormate_hrms/dist/img/temp.png";
+						}
+
+					}
+				}
+
+				$q_empAprID = "SELECT * FROM masterfile_employee WHERE EmpID='$ta_approvedBy'";
+				$r_empAprID = mysqli_query($conhris,$q_empAprID) or die(mysql_error());
+				$d_empAprID = mysqli_num_rows($r_empAprID);
+				if($d_empAprID > 0 ){
+					while($d_empAprID = mysqli_fetch_assoc($r_empAprID)) {
+
+						$getNameAprID 	= $d_empAprID['FName'].' '.$d_empAprID['LName'];
+						if($d_empAprID['CallSign'] === '*'){
+							$CallSign 	= '';
+						}else{
+							$CallSign 	= ' ('.strtoupper($d_empAprID['CallSign']).')';
+						}
+
+						$src = "http://127.0.0.1/motormate_hrms/".$d_empAprID['me_imageLink'];
+						if (@getimagesize($src)) {
+							$imagesourceAprID = "../../motormate_hrms/".$d_empAprID['me_imageLink'];
+						}else{
+							$imagesourceAprID = "../../motormate_hrms/dist/img/temp.png";
+						}
+
+					}
+				}
+
+				$q_empHrID = "SELECT * FROM masterfile_employee WHERE EmpID='$hr_postingBy'";
+				$r_empHrID = mysqli_query($conhris,$q_empHrID) or die(mysql_error());
+				$d_empHrID = mysqli_num_rows($r_empHrID);
+				if($d_empHrID > 0 ){
+					while($d_empHrID = mysqli_fetch_assoc($r_empHrID)) {
+
+						$getNameHrID 	= $d_empHrID['FName'].' '.$d_empHrID['LName'];
+						if($d_empHrID['CallSign'] === '*'){
+							$CallSign 	= '';
+						}else{
+							$CallSign 	= ' ('.strtoupper($d_empHrID['CallSign']).')';
+						}
+
+						$src = "http://127.0.0.1/motormate_hrms/".$d_empHrID['me_imageLink'];
+						if (@getimagesize($src)) {
+							$imagesourceHrID = "../../motormate_hrms/".$d_empHrID['me_imageLink'];
+						}else{
+							$imagesourceHrID = "../../motormate_hrms/dist/img/temp.png";
+						}
+
+					}
+				}
+
+				if($d_activities['ta_periodDays'] == 0.5){
+					$numofdays = "Half Day";
+				}else{
+					$numofdays = $d_activities['ta_periodDays'].' Days';
+				}
+
+				$activityCount = $activityCount + 1;
+
+				if($d_activities['ta_periodStart'] === $d_activities['ta_periodEnd']){
+
+                	$idPeriodDate 	= strtoupper(date("YMd", strtotime($d_activities['ta_periodStart'])))
+                					.' ('.$numofdays.')';
+
+                }else{
+
+                	$idPeriodDate 	= strtoupper(date("YMd", strtotime($d_activities['ta_periodStart'])))
+                					.' • '.strtoupper(date("YMd", strtotime($d_activities['ta_periodEnd'])))
+                					.' ('.$numofdays.')';
+                }
+
+                $mtka_particular 	= $d_activities['mtka_particular'];
+				$mtka_type 			= $d_activities['mtka_type'];
+				if($mtka_type === "approvedwithpay" || $mtka_type === "withadditional"){
+					$categorycolor 	= "success";
+				}else if($mtka_type === "approvedwithoutpay" || $mtka_type === "withdeduction"){
+					$categorycolor 	= "danger";
+				}else if($mtka_type === "bothwithandwithout"){
+					$categorycolor 	= "info";
+				}else{
+					$categorycolor 	= "warning";
+				}
+
+				echo '
+
+					<li class="list-group-item border-bottom border-top border-dashed">
+                        <div>
+                            <div class="d-flex align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="badge bg-'.$categorycolor.' bg-gradient mb-2"><i class="mdi mdi-star"></i>'.ucwords($d_activities['mtka_particular']).'</div>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <p class="text-muted fs-sm">'.strtoupper(date('Y-M-d h:iA', strtotime($d_activities['ta_createdAt']))).'</p>
+                                </div>
+                            </div>
+
+                            <p class="text-muted mb-4">'.$d_activities['ta_particular'].', '.$idPeriodDate.'</p>
+                            <div class="d-flex align-items-start">
+
+                                <div class="flex-shrink-0 avatar-xs me-3">
+                                    <img src="'.$imagesourceEmpID.'" class="rounded-circle header-profile-user" alt="user-pic">
+                                </div>';
+                                
+                                
+                                if($ta_remark === "cancelled"){
+
+                                	echo '<div class="flex-grow-1 text-muted">
+		                                    <h5 class="fs-md mb-0">'.ucwords(strtolower($getName)).'</h5>';
+		                                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top">
+		                                            <a href="#" class="text-danger"><i class="ri-delete-bin-line align-bottom me-1"></i> SELF-'.strtoupper($ta_remark).'</a>
+		                                        </div>
+		                                </div>';
+
+                                }else{
+
+                                	echo '<div class="flex-grow-1 text-muted">
+		                                    <h5 class="fs-md mb-0">'.ucwords(strtolower($getName)).'</h5>';
+		                                    if($ta_approvedRemark === "pending"){
+		                                    	$ta_ARemark = "Waiting for Approval";
+		                                    }else{
+		                                    	$ta_ARemark = $ta_remark;
+		                                    }
+		                                    echo '<p class="mb-0 text-'.$categorycolor.'">'.strtoupper($ta_ARemark).'</p>
+		                                </div>';
+
+	                                if($ta_approvedRemark != "pending"){
+
+	                                	if($ta_approvedBy == 0 && $hr_postingBy != 0){
+
+				                            echo '<div class="flex-shrink-0">
+				                                    <div class="hstack gap-1">
+				                                        <div class="flex-shrink-0 avatar-xs me-1">
+						                                    <img src="'.$imagesourceHrID.'" class="rounded-circle header-profile-user" alt="user-pic">
+						                                </div>
+						                                <div class="flex-grow-1 text-muted">
+						                                    <h5 class="fs-md mb-0">'.ucwords(strtolower($getNameHrID)).'</h5>';
+
+						                                    if($ta_approvedRemark === "disapproved"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$hr_postingAt.' • '.$hr_particular.'" class="text-center">
+							                                            <a href="#" class="text-danger"><i class="ri-thumb-down-line align-bottom me-1"></i> '.$mtkr_particular.'</a>
+							                                        </div>';
+
+							                                }else if($ta_approvedRemark === "cancelled"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$hr_postingAt.' • '.$hr_particular.'" class="text-center">
+							                                            <a href="#" class="text-danger"><i class="ri-delete-bin-line align-bottom me-1"></i> '.$mtkr_particular.'</a>
+							                                        </div>';
+
+						                                    }else{
+
+						                                    	echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$hr_postingAt.'" class="text-center">
+							                                            <a href="#" class="text-success""><i class="ri-thumb-up-line align-bottom me-1"></i> '.$mtkr_particular.'</a>
+							                                        </div>';
+
+						                                    }
+						                                    
+						                                echo '</div>
+				                                    </div>
+				                                </div>';
+
+				                        }else if($hr_postingBy != 0){
+
+				                            echo '<div class="flex-shrink-0">
+				                                    <div class="hstack gap-1">
+				                                        <div class="flex-shrink-0 avatar-xs me-1">
+						                                    <img src="'.$imagesourceHrID.'" class="rounded-circle header-profile-user" alt="user-pic">
+						                                </div>
+						                                <div class="flex-grow-1 text-muted">
+						                                    <h5 class="fs-md mb-0">'.ucwords(strtolower($getNameHrID)).'</h5>';
+
+						                                    if($hr_remark === "approvedwithpay" || $hr_remark === "outright"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.strtoupper($hr_remark).' • '.$hr_postingAt.'" class="text-center">
+							                                            <a href="#" class="text-success""><i class="ri-thumb-up-line align-bottom me-1"></i> '.$mtkr_particular.'</a>
+							                                        </div>';
+
+							                                }else if($hr_remark === "cancelled"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$hr_postingAt.' • '.$hr_particular.'" class="text-center">
+							                                            <a href="#" class="text-danger"><i class="ri-delete-bin-line align-bottom me-1"></i> '.strtoupper($hr_remark).'</a>
+							                                        </div>';
+
+						                                    }else{
+
+						                                    	echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.strtoupper($hr_remark).' • '.$hr_postingAt.' • '.$hr_particular.'" class="text-center">
+							                                            <a href="#" class="text-info"><i class="ri-thumb-up-line align-bottom me-1"></i> '.$mtkr_particular.'</a>
+							                                        </div>';
+
+						                                    }
+						                                    
+						                                echo '</div>
+				                                    </div>
+				                                </div>';
+
+		                                }else if($ta_approvedBy != 0){
+
+		                                	echo '<div class="flex-shrink-0">
+				                                    <div class="hstack gap-1">
+				                                        <div class="flex-shrink-0 avatar-xs me-1">
+						                                    <img src="'.$imagesourceAprID.'" class="rounded-circle header-profile-user" alt="user-pic">
+						                                </div>
+						                                <div class="flex-grow-1 text-muted">
+						                                    <h5 class="fs-md mb-0">'.ucwords(strtolower($getNameAprID)).'</h5>';
+
+						                                    if($ta_approvedRemark === "disapproved"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$ta_approvedAt.' • '.$ta_approvedParticular.'" class="text-center">
+							                                            <a href="#" class="text-danger"><i class="ri-thumb-down-line align-bottom me-1"></i> '.ucwords($ta_approvedRemark).'</a>
+							                                        </div>';
+
+							                                }else if($ta_approvedRemark === "cancelled"){
+										                        
+											                    echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$ta_approvedAt.' • '.$ta_approvedParticular.'" class="text-center">
+							                                            <a href="#" class="text-danger"><i class="ri-delete-bin-line align-bottom me-1"></i> '.strtoupper($ta_approvedRemark).'</a>
+							                                        </div>';
+
+						                                    }else{
+
+						                                    	echo '<div data-bs-toggle="tooltip" data-bs-placement="top" title="'.$ta_approvedAt.'" class="text-center">
+							                                            <a href="#" class="text-success""><i class="ri-thumb-up-line align-bottom me-1"></i> '.ucwords($ta_approvedRemark).'</a>
+							                                        </div>';
+
+						                                    }
+						                                    
+						                                echo '</div>
+				                                    </div>
+				                                </div>';
+
+		                                }
+
+	                                }else{
+
+	                            	echo '<div class="flex-shrink-0">
+		                                    <div class="hstack gap-3">
+		                                        <div data-bs-toggle="tooltip" data-bs-placement="top" title="Cancel">
+		                                            <a href="#" class="text-warning" 
+		                                            	id="cancel*#*#*'.$ta_id.'*#*#*'.strtoupper($ta_serial).'">
+		                                            	<i class="ri-delete-bin-line align-bottom me-1"></i> 
+		                                            	For Cancellation
+		                                            </a>
+		                                        </div>
+		                                    </div>
+		                                </div>';
+
+	                                }
+
+	                            }
+	                                
+                            echo '</div>
+
+                        </div>
+                    </li>
+
+				';
+
+			}
+			
+		}
+
+		if($activityCount == 0){
+
+			echo '
+				<li class="list-group-item border-bottom border-top border-dashed">
+                    <div>
+						<div class="card rounded-0 border-0 shadow-none mb-0">
+		                    <div class="card-body">
+			                    <div class="text-center py-5">
+			                        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+			                        <h5 class="mt-2">" Hooray! No Activity Found "</h5>
+			                        <p class="text-muted mb-0">We did not find any Employee Activities.</p>
+			                    </div>
+				            </div>
+				        </div>
+				    </div>
+                </li>
+
+			';
+
+		}
+
+	}
+
+
+	if($master_key === 'get_hiredYear'){
+
+		if($hris_empstatus == 1){
+
+			$hris_year_emps = date('Y');
+
+		}
+
+		for($spanyears=$hris_year_emps; $spanyears>=$hris_yearhired; $spanyears--){
+
+			echo '<option id="'.$spanyears.'">'.$spanyears.'</option>';
+
+		}
+
+	}
+
+	if($master_key === 'idActivitiesDropDown'){
+
+		$hris_gender 	= $_SESSION['hris_gender'];
+		$hris_marital 	= $_SESSION['hris_marital'];
+		$idRemaining	= $_POST['idRemainingActivities'];
+		$idBirthday		= $_POST['idRemainingBirthday'];
+		$idAnniversary	= $_POST['idRemainingAnniversary'];
+	
+		echo '<option id="all*+*+*0*+*+*all">Select Activities</option>';
+		if($hris_gender === "Female"){
+
+			$mtka_privileges = "hriswomen";
+
+		}else if($hris_gender === "Male" && $hris_marital === "Married"){
+
+			$mtka_privileges = "hrismen";
+
+		}
+		
+		if($hris_category === "employee" 
+			|| $hris_category === "hrtimekeeping" 
+				|| $hris_category === "hrstaff"){
+
+			$q_activities 	= "SELECT * FROM masterfile_timekeepingactivities WHERE mtka_status='active' 
+							order by mtka_particular asc";
+			$r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+			$d_activities 	= mysqli_num_rows($r_activities);
+			if($d_activities > 0 ){
+				while($d_activities = mysqli_fetch_assoc($r_activities)) {
+
+					$mtka_id 		= $d_activities['mtka_id'];
+					$mtka_code 		= $d_activities['mtka_code'];
+					$mtka_type 		= $d_activities['mtka_type'];
+					$mtka_particular = $d_activities['mtka_particular'];
+
+					if($d_activities['mtka_privileges'] === "hrisall"){
+
+						if($idRemaining === "0.0" && $mtka_code === "sick" || 
+							$idRemaining === "0.0" && $mtka_code === "vacation"){
+
+						}else if($idBirthday === "1.0" && $mtka_code === "birthday" || 
+							$idAnniversary === "1.0" && $mtka_code === "anniversary"){
+
+						}else{
+							echo '<option id="'.$mtka_code.'*+*+*'.$mtka_id.'*+*+*'.$mtka_type.'">
+								'.$mtka_particular.'</option>';
+						}
+							
+					}else if($d_activities['mtka_privileges'] === $mtka_privileges){
+
+						echo '<option id="'.$mtka_code.'*+*+*'.$mtka_id.'*+*+*'.$mtka_type.'">
+								'.$mtka_particular.'</option>';
+
+					}
+
+				}
+			}
+
+		}else if($hris_category === "superadministrator"){
+
+			$q_activities 	= "SELECT * FROM masterfile_timekeepingactivities WHERE mtka_status='active' 
+							order by mtka_particular asc";
+			$r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+			$d_activities 	= mysqli_num_rows($r_activities);
+			if($d_activities > 0 ){
+				while($d_activities = mysqli_fetch_assoc($r_activities)) {
+
+					$mtka_id 		= $d_activities['mtka_id'];
+					$mtka_code 		= $d_activities['mtka_code'];
+					$mtka_particular = $d_activities['mtka_particular'];
+					$mtka_type 	= $d_activities['mtka_type'];
+					
+					if($idRemaining === "0.0" && $mtka_code === "sick" || 
+						$idRemaining === "0.0" && $mtka_code === "vacation"){
+
+					}else if($idBirthday === "1.0" && $mtka_code === "birthday" || 
+						$idAnniversary === "1.0" && $mtka_code === "anniversary"){
+
+					}else{
+						echo '<option id="'.$mtka_code.'*+*+*'.$mtka_id.'*+*+*'.$mtka_type.'">
+							'.$mtka_particular.'</option>';
+					}
+
+				}
+			}
+
+
+		}
+
+
+	}
+
+	if($master_key === 'ta_periodStart'){
+
+		$ta_periodStart = date('Y-m-d', strtotime($_POST['ta_periodStart']));
+		echo $ta_periodStart;
+
+	}
+
+	if($master_key === 'idConfirmationEvent'){
+
+		$ta_id 			= $_POST['ta_id'];
+		$ta_empID 		= $_POST['ta_empID'];
+		$ta_periodStart = date('Y-m-d', strtotime($_POST['ta_periodStart']));
+		$ta_periodEnd 	= date('Y-m-d', strtotime($_POST['ta_periodEnd']));
+		$ta_periodDays 	= $_POST['ta_periodDays'];
+		$ta_particular 	= $_POST['ta_particular'];
+		$ta_address 	= $_POST['ta_address'];
+		$ta_approvedBy 	= $_POST['ta_approvedBy'];
+		$ta_mtkaCode 	= $_POST['ta_mtkaCode'];
+		$ta_mtkaID 		= $_POST['ta_mtkaID'];
+		$ta_remark 		= $_POST['ta_remark'];
+
+		// echo $ta_id.' '.$ta_empID.' '.$ta_periodStart.' '.$ta_periodEnd.' '.$ta_periodDays.' '.$ta_particular.' '.$ta_address.' '.$ta_approvedBy.' '.$ta_mtkaCode.' '.$ta_mtkaID.' '.$ta_remark;
+		// '0000-00-00 00:00:00'
+		$q_tardiness 	= "INSERT INTO timekeepingactivities VALUES(null,'$ta_serial',
+						'$ta_empID','$ta_periodStart','$ta_periodEnd','$ta_periodDays',
+						'$ta_particular','$ta_address','0','$ta_mtkaID',
+						'$ta_mtkaCode','$ta_remark','$ta_empID','$datenow','pending','','$ta_approvedBy',
+						'0000-00-00 00:00:00','$ta_particular','outright','0','0000-00-00 00:00:00')";
+		$r_tardiness 	= mysqli_query($conhris,$q_tardiness) or die(mysql_error());
+		echo "Successfully Transmitted!";
+
+	}
+
+
+	if($master_key === 'idCancelConfirmationEvent'){
+
+		$idCancelActivityID = $_POST["idCancelActivityID"];
+		$q_acount 	= "SELECT COUNT(*) FROM timekeepingactivities WHERE ta_id='$idCancelActivityID' 
+					and ta_approvedRemark='pending'"; 
+		$r_acount 	= mysqli_query($conhris,$q_acount) or die(mysql_error());
+		$d_acount 	= mysqli_fetch_row($r_acount);
+		if($d_acount[0] == 1){
+
+			$q_activities  	= "UPDATE timekeepingactivities SET ta_remark='cancelled' 
+							WHERE ta_id='$idCancelActivityID'";
+			$r_activities 	= mysqli_query($conhris,$q_activities) or die(mysql_error());
+			echo "1";
+
+		}else{
+			echo "2";
+		}
+
+	}
+
+	include("conn_close.php");
+	
+ ?>
